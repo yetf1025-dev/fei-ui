@@ -1,0 +1,34 @@
+/* DevHub --ff-* 兼容映射层：供既有项目无缝过渡到 Fei UI 令牌 */
+:root,
+html[data-theme="dark"] {
+  --ff-accent: var(--fei-accent);
+  --ff-accent-hover: var(--fei-accent-hover);
+  --ff-accent-soft: var(--fei-accent-soft);
+  --ff-on-accent: var(--fei-on-accent);
+  --ff-text: var(--fei-text);
+  --ff-secondary: var(--fei-secondary);
+  --ff-muted: var(--fei-muted);
+  --ff-tertiary: var(--fei-tertiary);
+  --ff-border: var(--fei-border);
+  --ff-border-soft: var(--fei-border-soft);
+  --ff-border-strong: var(--fei-border-strong);
+  --ff-canvas: var(--fei-canvas);
+  --ff-soft: var(--fei-soft);
+  --ff-surface: var(--fei-surface);
+  --ff-stage: var(--fei-stage);
+  --ff-rail: var(--fei-rail);
+  --ff-scrim: var(--fei-scrim);
+  --ff-panel-shadow: var(--fei-panel-shadow);
+  --ff-popover-shadow: var(--fei-popover-shadow);
+  --ff-focus-ring: var(--fei-focus-ring);
+  --ff-info: var(--fei-info);
+  --ff-success: var(--fei-success);
+  --ff-error: var(--fei-error);
+  --ff-warn: var(--fei-warn);
+  --ff-neutral: var(--fei-neutral);
+  --ff-ease: var(--fei-ease);
+  --ff-sans: var(--fei-sans);
+  --ff-mono: var(--fei-mono);
+  --ff-rail-w: var(--fei-rail-w);
+  --ff-sidebar-w: var(--fei-sidebar-w);
+}

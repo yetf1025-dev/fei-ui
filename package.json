@@ -1,0 +1,54 @@
+{
+  "name": "fei-ui",
+  "version": "0.3.0",
+  "private": false,
+  "description": "Fei UI — DevHub / LoopForge 风格 Vue 3 + TypeScript 中后台组件库与独立 CSS Token 体系",
+  "type": "module",
+  "main": "./dist/fei-ui.cjs",
+  "module": "./dist/fei-ui.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/fei-ui.js",
+      "require": "./dist/fei-ui.cjs"
+    },
+    "./resolver": {
+      "types": "./dist/resolver.d.ts",
+      "import": "./dist/resolver.js",
+      "require": "./dist/resolver.cjs"
+    },
+    "./style.css": "./dist/fei-ui.css",
+    "./tokens.css": "./dist/styles/tokens.css",
+    "./base.css": "./dist/styles/base.css",
+    "./components.css": "./dist/styles/components.css",
+    "./components-extended.css": "./dist/styles/components-extended.css",
+    "./components-pro.css": "./dist/styles/components-pro.css",
+    "./compat-ff.css": "./dist/styles/compat-ff.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite -c vite.docs.config.ts",
+    "build:lib": "vite build -c vite.lib.config.ts && vue-tsc -p tsconfig.lib.json && node scripts/copy-styles.mjs",
+    "build:docs": "vite build -c vite.docs.config.ts",
+    "build": "pnpm run build:lib && pnpm run build:docs",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^16.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.0",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.0"
+  }
+}

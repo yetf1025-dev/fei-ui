@@ -1,0 +1,935 @@
+/* Fei UI Pro & 深度扩展组件样式层（纯 --fei-* 令牌驱动） */
+
+/* ---------- 通用 Teleport 浮层容器 ---------- */
+.f-floating {
+  position: fixed;
+  right: auto;
+  bottom: auto;
+  max-width: calc(100vw - 16px);
+  z-index: var(--fei-z-popover);
+  margin: 0;
+  background: var(--fei-surface);
+  border: 1px solid var(--fei-border);
+  border-radius: 10px;
+  box-shadow: var(--fei-popover-shadow);
+  animation: f-fade-in 0.12s var(--fei-ease);
+}
+
+/* ---------- FTable 固定列 / 表头筛选 / 展开行 / 树形缩进 ---------- */
+.f-table-scroll.is-sticky-head thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.f-table th.is-fixed-left,
+.f-table td.is-fixed-left {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--fei-surface);
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.04);
+}
+.f-table th.is-fixed-left {
+  z-index: 4;
+}
+.f-table th.is-fixed-right,
+.f-table td.is-fixed-right {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background: var(--fei-surface);
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.04);
+}
+.f-table th.is-fixed-right {
+  z-index: 4;
+}
+.f-table tbody tr:hover td.is-fixed-left,
+.f-table tbody tr:hover td.is-fixed-right {
+  background: var(--fei-soft);
+}
+.f-table tbody tr.is-selected td.is-fixed-left,
+.f-table tbody tr.is-selected td.is-fixed-right {
+  background: var(--fei-accent-soft);
+}
+.f-table__th-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.f-table__filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: var(--fei-radius-xs);
+  background: transparent;
+  color: var(--fei-tertiary);
+}
+.f-table__filter-btn:hover,
+.f-table__filter-btn.is-active {
+  background: var(--fei-accent-soft);
+  color: var(--fei-accent);
+}
+.f-table__expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--fei-radius-xs);
+  background: transparent;
+  color: var(--fei-muted);
+  transition: transform 0.15s var(--fei-ease), background 0.12s;
+}
+.f-table__expand-btn:hover {
+  background: var(--fei-soft);
+  color: var(--fei-text);
+}
+.f-table__expand-btn.is-open {
+  transform: rotate(90deg);
+}
+.f-table__expand-row td {
+  background: var(--fei-canvas);
+  padding: 12px 18px;
+}
+.f-table__tree-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- FDatePicker 快捷预设与时间选择 ---------- */
+.f-datepicker__wrap {
+  display: flex;
+}
+.f-datepicker__shortcuts {
+  width: 108px;
+  padding: 8px;
+  border-right: 1px solid var(--fei-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.f-datepicker__shortcut-btn {
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--fei-radius-sm);
+  background: transparent;
+  color: var(--fei-secondary);
+  font-size: 12px;
+  text-align: left;
+  transition: background 0.12s, color 0.12s;
+}
+.f-datepicker__shortcut-btn:hover {
+  background: var(--fei-accent-soft);
+  color: var(--fei-accent);
+}
+.f-datepicker__time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--fei-border-soft);
+  font-size: 12px;
+  color: var(--fei-muted);
+}
+.f-datepicker__time-input {
+  width: 48px;
+  height: 26px;
+  border: 1px solid var(--fei-border-strong);
+  border-radius: var(--fei-radius-xs);
+  background: var(--fei-surface);
+  color: var(--fei-text);
+  text-align: center;
+  font-family: var(--fei-mono);
+  font-size: 12px;
+}
+
+/* ---------- FCascader ---------- */
+.f-cascader__menus {
+  display: flex;
+  padding: 4px;
+}
+.f-cascader__col {
+  min-width: 148px;
+  max-height: 240px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0 2px;
+}
+.f-cascader__col + .f-cascader__col {
+  border-left: 1px solid var(--fei-border-soft);
+  padding-left: 4px;
+}
+
+/* ---------- FTimePicker ---------- */
+.f-timepicker__cols {
+  display: flex;
+  height: 210px;
+  padding: 4px;
+}
+.f-timepicker__col {
+  width: 64px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.f-timepicker__col + .f-timepicker__col {
+  border-left: 1px solid var(--fei-border-soft);
+}
+.f-timepicker__cell {
+  width: 100%;
+  height: 30px;
+  border: none;
+  border-radius: var(--fei-radius-xs);
+  background: transparent;
+  color: var(--fei-text);
+  font-family: var(--fei-mono);
+  font-size: 12.5px;
+  text-align: center;
+}
+.f-timepicker__cell:hover {
+  background: var(--fei-soft);
+}
+.f-timepicker__cell.is-selected {
+  background: var(--fei-accent-soft);
+  color: var(--fei-accent);
+  font-weight: 600;
+}
+
+/* ---------- FTransfer ---------- */
+.f-transfer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.f-transfer__panel {
+  flex: 1;
+  min-width: 220px;
+  border: 1px solid var(--fei-border);
+  border-radius: var(--fei-radius-lg);
+  background: var(--fei-surface);
+  box-shadow: var(--fei-panel-shadow);
+  overflow: hidden;
+}
+.f-transfer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--fei-border);
+  background: var(--fei-canvas);
+  font-size: 13px;
+  font-weight: 500;
+}
+.f-transfer__search {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--fei-border-soft);
+}
+.f-transfer__list {
+  height: 220px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.f-transfer__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--fei-radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+}
+.f-transfer__item:hover:not(.is-disabled) {
+  background: var(--fei-soft);
+}
+.f-transfer__item.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.f-transfer__ops {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- FRate ---------- */
+.f-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.f-rate__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.f-rate__star {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--fei-border-strong);
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.f-rate__star:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+.f-rate__star.is-active {
+  color: var(--fei-warn);
+}
+.f-rate__star:disabled {
+  cursor: not-allowed;
+}
+.f-rate__half {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  overflow: hidden;
+  color: var(--fei-warn);
+  pointer-events: none;
+}
+.f-rate__text {
+  font-size: 12.5px;
+  color: var(--fei-muted);
+}
+
+/* ---------- FColorPicker ---------- */
+.f-color-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--fei-border-strong);
+  background: var(--fei-surface);
+  color: var(--fei-text);
+  font-family: var(--fei-mono);
+  font-size: 12.5px;
+}
+.f-color-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.f-color-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid var(--fei-border);
+  flex: none;
+}
+.f-color-panel {
+  width: 236px;
+  padding: 12px;
+}
+.f-color-presets {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.f-color-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--fei-border);
+  padding: 0;
+}
+.f-color-dot.is-active {
+  box-shadow: 0 0 0 2px var(--fei-surface), 0 0 0 4px var(--fei-accent);
+}
+
+/* ---------- FImage & Lightbox ---------- */
+.f-image {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--fei-radius-md);
+  border: 1px solid var(--fei-border);
+  background: var(--fei-soft);
+}
+.f-image.is-previewable {
+  cursor: zoom-in;
+}
+.f-image__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.f-image__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  color: var(--fei-tertiary);
+  font-size: 12px;
+}
+.f-image-preview {
+  position: fixed;
+  inset: 0;
+  z-index: var(--fei-z-modal);
+  background: var(--fei-scrim);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: f-fade-in 0.16s var(--fei-ease);
+}
+.f-image-preview__img {
+  max-width: 86vw;
+  max-height: 78vh;
+  border-radius: var(--fei-radius-md);
+  box-shadow: var(--fei-popover-shadow);
+  transition: transform 0.2s var(--fei-ease);
+}
+.f-image-preview__bar {
+  position: fixed;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--fei-radius-pill);
+  background: var(--fei-surface);
+  border: 1px solid var(--fei-border);
+  box-shadow: var(--fei-popover-shadow);
+}
+
+/* ---------- FCarousel ---------- */
+.f-carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--fei-radius-lg);
+  border: 1px solid var(--fei-border);
+  background: var(--fei-surface);
+}
+.f-carousel__track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.35s var(--fei-ease);
+}
+.f-carousel__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+.f-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--fei-border);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fei-surface) 88%, transparent);
+  color: var(--fei-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.f-carousel__arrow--prev {
+  left: 12px;
+}
+.f-carousel__arrow--next {
+  right: 12px;
+}
+.f-carousel__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+.f-carousel__dot {
+  width: 16px;
+  height: 4px;
+  border: none;
+  padding: 0;
+  border-radius: var(--fei-radius-pill);
+  background: color-mix(in srgb, var(--fei-text) 25%, transparent);
+  transition: width 0.2s, background 0.2s;
+}
+.f-carousel__dot.is-active {
+  width: 24px;
+  background: var(--fei-accent);
+}
+
+/* ---------- FWatermark ---------- */
+.f-watermark {
+  position: relative;
+  overflow: hidden;
+}
+.f-watermark__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background-repeat: repeat;
+}
+
+/* ---------- FAnchor ---------- */
+.f-anchor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: 12px;
+  border-left: 2px solid var(--fei-border);
+}
+.f-anchor__link {
+  display: block;
+  padding: 5px 8px;
+  border-radius: var(--fei-radius-xs);
+  font-size: 12.5px;
+  color: var(--fei-muted);
+  text-decoration: none;
+  transition: color 0.14s, background 0.14s;
+}
+.f-anchor__link:hover {
+  color: var(--fei-text);
+  background: var(--fei-soft);
+}
+.f-anchor__link.is-active {
+  color: var(--fei-accent);
+  font-weight: 600;
+  background: var(--fei-accent-soft);
+}
+
+/* ---------- FStatistic ---------- */
+.f-statistic__title {
+  font-size: 12.5px;
+  color: var(--fei-tertiary);
+  margin-bottom: 6px;
+}
+.f-statistic__content {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fei-text);
+}
+.f-statistic__content--accent {
+  color: var(--fei-accent);
+}
+.f-statistic__content--info {
+  color: var(--fei-info);
+}
+.f-statistic__content--success {
+  color: var(--fei-success);
+}
+.f-statistic__content--warn {
+  color: var(--fei-warn);
+}
+.f-statistic__content--error {
+  color: var(--fei-error);
+}
+.f-statistic__affix {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--fei-muted);
+}
+
+/* ---------- FCalendar ---------- */
+.f-calendar {
+  border: 1px solid var(--fei-border);
+  border-radius: var(--fei-radius-lg);
+  background: var(--fei-surface);
+  overflow: hidden;
+}
+.f-calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--fei-border);
+}
+.f-calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--fei-border-soft);
+  background: var(--fei-canvas);
+}
+.f-calendar__weekdays span {
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fei-tertiary);
+  text-align: right;
+}
+.f-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.f-calendar__cell {
+  min-height: 86px;
+  padding: 8px;
+  border-right: 1px solid var(--fei-border-soft);
+  border-bottom: 1px solid var(--fei-border-soft);
+  background: var(--fei-surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.12s;
+}
+.f-calendar__cell:nth-child(7n) {
+  border-right: none;
+}
+.f-calendar__cell:hover {
+  background: var(--fei-soft);
+}
+.f-calendar__cell.is-outside {
+  color: var(--fei-tertiary);
+  background: var(--fei-canvas);
+}
+.f-calendar__cell.is-selected {
+  background: var(--fei-accent-soft);
+}
+.f-calendar__daynum {
+  align-self: flex-end;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 6px;
+  border-radius: var(--fei-radius-pill);
+}
+.f-calendar__cell.is-today .f-calendar__daynum {
+  background: var(--fei-accent);
+  color: var(--fei-on-accent);
+  font-weight: 600;
+}
+.f-calendar__event {
+  padding: 2px 6px;
+  border-radius: var(--fei-radius-xs);
+  font-size: 11px;
+  background: var(--fei-accent-soft);
+  color: var(--fei-accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.f-calendar__event--success {
+  color: var(--fei-success);
+  background: color-mix(in srgb, var(--fei-success) 10%, transparent);
+}
+.f-calendar__event--warn {
+  color: var(--fei-warn);
+  background: color-mix(in srgb, var(--fei-warn) 10%, transparent);
+}
+.f-calendar__event--error {
+  color: var(--fei-error);
+  background: color-mix(in srgb, var(--fei-error) 10%, transparent);
+}
+.f-calendar__event--info {
+  color: var(--fei-info);
+  background: color-mix(in srgb, var(--fei-info) 10%, transparent);
+}
+
+/* ---------- Pro: FLogViewer ---------- */
+.f-log-viewer {
+  border: 1px solid var(--fei-border);
+  border-radius: var(--fei-radius-lg);
+  background: var(--fei-stage);
+  overflow: hidden;
+}
+.f-log-viewer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--fei-border);
+  background: var(--fei-surface);
+}
+.f-log-viewer__body {
+  overflow: auto;
+  padding: 10px 0;
+  font-family: var(--fei-mono);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.f-log-viewer__line {
+  display: flex;
+  padding: 0 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.f-log-viewer__line:hover {
+  background: var(--fei-soft);
+}
+.f-log-viewer__line.is-match {
+  background: color-mix(in srgb, var(--fei-warn) 12%, transparent);
+}
+.f-log-viewer__ln {
+  width: 44px;
+  flex: none;
+  color: var(--fei-tertiary);
+  user-select: none;
+  text-align: right;
+  padding-right: 12px;
+}
+.f-ansi-red {
+  color: var(--fei-error);
+}
+.f-ansi-green {
+  color: var(--fei-success);
+}
+.f-ansi-yellow {
+  color: var(--fei-warn);
+}
+.f-ansi-blue {
+  color: var(--fei-info);
+}
+.f-ansi-magenta {
+  color: var(--fei-accent);
+}
+.f-ansi-cyan {
+  color: var(--fei-info);
+}
+.f-ansi-gray {
+  color: var(--fei-tertiary);
+}
+.f-ansi-bold {
+  font-weight: 700;
+}
+
+/* ---------- Pro: FDiffViewer ---------- */
+.f-diff-viewer {
+  border: 1px solid var(--fei-border);
+  border-radius: var(--fei-radius-lg);
+  background: var(--fei-stage);
+  overflow: hidden;
+}
+.f-diff-viewer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--fei-border);
+  background: var(--fei-surface);
+}
+.f-diff-viewer__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--fei-mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.f-diff-viewer__table td {
+  padding: 1px 10px;
+  vertical-align: top;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.f-diff-viewer__ln {
+  width: 40px;
+  text-align: right;
+  color: var(--fei-tertiary);
+  user-select: none;
+  border-right: 1px solid var(--fei-border-soft);
+}
+.f-diff-viewer__row--add td {
+  background: color-mix(in srgb, var(--fei-success) 12%, transparent);
+}
+.f-diff-viewer__row--del td {
+  background: color-mix(in srgb, var(--fei-error) 12%, transparent);
+}
+
+/* ---------- Pro: FPermissionMatrix ---------- */
+.f-perm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.f-perm-card {
+  border: 1px solid var(--fei-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--fei-surface);
+}
+.f-perm-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--fei-border-soft);
+}
+.f-perm-card__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+/* ---------- Pro: FMarkdown ---------- */
+.f-markdown {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--fei-text);
+}
+.f-markdown h1,
+.f-markdown h2,
+.f-markdown h3 {
+  margin: 16px 0 8px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.f-markdown h1 {
+  font-size: 20px;
+}
+.f-markdown h2 {
+  font-size: 17px;
+}
+.f-markdown h3 {
+  font-size: 14.5px;
+}
+.f-markdown p {
+  margin: 0 0 10px;
+}
+.f-markdown ul,
+.f-markdown ol {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+.f-markdown blockquote {
+  margin: 10px 0;
+  padding: 6px 12px;
+  border-left: 3px solid var(--fei-accent);
+  background: var(--fei-soft);
+  border-radius: 0 8px 8px 0;
+  color: var(--fei-secondary);
+}
+.f-markdown code {
+  font-family: var(--fei-mono);
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--fei-soft);
+}
+.f-markdown pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--fei-border);
+  background: var(--fei-stage);
+  overflow-x: auto;
+}
+.f-markdown pre code {
+  background: transparent;
+  padding: 0;
+}
+.f-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+}
+.f-markdown th,
+.f-markdown td {
+  padding: 7px 10px;
+  border: 1px solid var(--fei-border);
+  text-align: left;
+}
+.f-markdown th {
+  background: var(--fei-soft);
+  font-weight: 600;
+}
+
+/* ---------- Pro: FCommandPalette ---------- */
+.f-cmd-modal {
+  width: min(600px, 100%);
+  max-height: min(76vh, 520px);
+  display: flex;
+  flex-direction: column;
+  background: var(--fei-surface);
+  border: 1px solid var(--fei-border);
+  border-radius: var(--fei-radius-lg);
+  box-shadow: var(--fei-popover-shadow);
+  overflow: hidden;
+  animation: f-modal-in 0.16s var(--fei-ease);
+}
+.f-cmd__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--fei-border);
+}
+.f-cmd__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fei-text);
+  font-size: 14px;
+}
+.f-cmd__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+.f-cmd__group {
+  padding: 6px 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fei-tertiary);
+}
+.f-cmd__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--fei-radius-sm);
+  background: transparent;
+  color: var(--fei-text);
+  text-align: left;
+  transition: background 0.1s;
+}
+.f-cmd__item:hover,
+.f-cmd__item.is-active {
+  background: var(--fei-accent-soft);
+  color: var(--fei-accent);
+}
+.f-cmd__kbd {
+  font-family: var(--fei-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--fei-border);
+  background: var(--fei-canvas);
+  color: var(--fei-tertiary);
+}
+
+@media (max-width: 700px) {
+  .f-perm-grid {
+    grid-template-columns: 1fr;
+  }
+}

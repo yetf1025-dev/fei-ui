@@ -1,0 +1,159 @@
+/* Fei UI 设计令牌 · 唯一来源（浅色在 :root，深色在 html[data-theme="dark"]）。
+ * 延续 DevHub / LoopForge 紫灰极简风，组件与页面只引用令牌，不写死颜色值。 */
+:root {
+  /* 品牌主色 */
+  --fei-accent: #7b61ff;
+  --fei-accent-hover: #684ce9;
+  --fei-accent-soft: #f0edff;
+  --fei-on-accent: #ffffff;
+
+  /* 文本层级 */
+  --fei-text: #252529;
+  --fei-secondary: #62626c;
+  --fei-muted: #6f6f79;
+  --fei-tertiary: #9a9aa4;
+
+  /* 边框层级 */
+  --fei-border: #eae9ee;
+  --fei-border-soft: #f1f0f4;
+  --fei-border-strong: #dcdbe3;
+
+  /* 表面与画布 */
+  --fei-canvas: #fafafb;
+  --fei-soft: #f5f6f7;
+  --fei-surface: #ffffff;
+  --fei-stage: #f4f3f8;
+  --fei-rail: #f6f6f6;
+  --fei-scrim: rgba(15, 15, 20, 0.32);
+
+  /* 阴影与聚焦 */
+  --fei-panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.016);
+  --fei-popover-shadow: 0 8px 28px rgba(0, 0, 0, 0.07), 0 2px 8px rgba(0, 0, 0, 0.024);
+  --fei-focus-ring: color-mix(in srgb, var(--fei-accent) 55%, transparent);
+
+  /* 语义状态色 */
+  --fei-info: #597dcc;
+  --fei-success: #338768;
+  --fei-error: #c15161;
+  --fei-warn: #b7791f;
+  --fei-neutral: #6b6b76;
+
+  /* 动效与字体 */
+  --fei-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fei-sans: Inter, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", ui-sans-serif, sans-serif;
+  --fei-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 间距标尺 */
+  --fei-space-1: 4px;
+  --fei-space-2: 8px;
+  --fei-space-3: 12px;
+  --fei-space-4: 16px;
+  --fei-space-5: 20px;
+  --fei-space-6: 24px;
+  --fei-space-7: 32px;
+  --fei-space-8: 40px;
+
+  /* 圆角标尺 */
+  --fei-radius-xs: 5px;
+  --fei-radius-sm: 7px;
+  --fei-radius-md: 9px;
+  --fei-radius-lg: 14px;
+  --fei-radius-xl: 16px;
+  --fei-radius-pill: 999px;
+
+  /* 控件尺寸 */
+  --fei-h-sm: 28px;
+  --fei-h-md: 32px;
+  --fei-h-lg: 38px;
+
+  /* 壳层尺寸 */
+  --fei-rail-w: 56px;
+  --fei-rail-wide-w: 184px;
+  --fei-sidebar-w: 280px;
+  --fei-topbar-h: 52px;
+
+  /* 层级栈 */
+  --fei-z-sticky: 40;
+  --fei-z-popover: 120;
+  --fei-z-drawer: 200;
+  --fei-z-modal: 240;
+  --fei-z-toast: 400;
+  --fei-z-tooltip: 500;
+}
+
+html[data-theme="dark"] {
+  --fei-accent: #a08aff;
+  --fei-accent-hover: #b2a0ff;
+  --fei-accent-soft: #242033;
+  --fei-on-accent: #141417;
+
+  --fei-text: #ededf0;
+  --fei-secondary: #b1b1ba;
+  --fei-muted: #a1a1ac;
+  --fei-tertiary: #6e6e78;
+
+  --fei-border: #26262b;
+  --fei-border-soft: #1f1f24;
+  --fei-border-strong: #393940;
+
+  --fei-canvas: #111114;
+  --fei-soft: #1c1c21;
+  --fei-surface: #141417;
+  --fei-stage: #18181c;
+  --fei-rail: #0a0a0b;
+  --fei-scrim: rgba(0, 0, 0, 0.5);
+
+  --fei-panel-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --fei-popover-shadow: 0 16px 44px rgba(0, 0, 0, 0.32), 0 3px 10px rgba(0, 0, 0, 0.12);
+
+  --fei-info: #8aa8ee;
+  --fei-success: #34d399;
+  --fei-error: #f0899a;
+  --fei-warn: #f2c46d;
+  --fei-neutral: #a1a1ac;
+}
+
+/* 多主题预设：默认 purple，支持 blue / emerald / amber / rose */
+html[data-preset="blue"] {
+  --fei-accent: #2d8cf0;
+  --fei-accent-hover: #2176d2;
+  --fei-accent-soft: #eaf3fe;
+}
+html[data-theme="dark"][data-preset="blue"] {
+  --fei-accent: #5cadff;
+  --fei-accent-hover: #7abaff;
+  --fei-accent-soft: #1a2738;
+}
+
+html[data-preset="emerald"] {
+  --fei-accent: #10b981;
+  --fei-accent-hover: #059669;
+  --fei-accent-soft: #e6f9f2;
+}
+html[data-theme="dark"][data-preset="emerald"] {
+  --fei-accent: #34d399;
+  --fei-accent-hover: #52dfa9;
+  --fei-accent-soft: #172e26;
+}
+
+html[data-preset="amber"] {
+  --fei-accent: #d97706;
+  --fei-accent-hover: #b45309;
+  --fei-accent-soft: #fef4e6;
+}
+html[data-theme="dark"][data-preset="amber"] {
+  --fei-accent: #f59e0b;
+  --fei-accent-hover: #fbbf24;
+  --fei-accent-soft: #2e2414;
+}
+
+html[data-preset="rose"] {
+  --fei-accent: #e11d48;
+  --fei-accent-hover: #be123c;
+  --fei-accent-soft: #fdebee;
+}
+html[data-theme="dark"][data-preset="rose"] {
+  --fei-accent: #fb7185;
+  --fei-accent-hover: #fda4af;
+  --fei-accent-soft: #331922;
+}
