@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useLocale } from '../../locale/index';
+import { copyTextToClipboard } from '../../utils/clipboard';
 import FButton from '../button/FButton.vue';
+import { toast } from '../toast/toast';
 
 defineOptions({ name: 'FCodeBlock' });
 
@@ -37,17 +39,15 @@ function lineClass(line: string): string {
 }
 
 async function copy(): Promise<void> {
-  try {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(props.code);
-    }
-    copied.value = true;
-    setTimeout(() => {
-      copied.value = false;
-    }, 1800);
-  } catch {
-    copied.value = false;
+  const ok = await copyTextToClipboard(props.code);
+  copied.value = ok;
+  if (!ok) {
+    toast.error(locale.value.copyFailed);
+    return;
   }
+  setTimeout(() => {
+    copied.value = false;
+  }, 1800);
 }
 </script>
 

@@ -93,6 +93,7 @@ export { toast } from './components/toast/toast';
 export { notify } from './components/notification/notify';
 export { confirm } from './components/modal/confirm';
 export { FEI_ICONS } from './icons/paths';
+export { copyTextToClipboard } from './utils/clipboard';
 export { computeLineDiff } from './utils/diff';
 export type { DiffLine, DiffResult } from './utils/diff';
 export { currentLocale, enUS, setLocale, useLocale, zhCN } from './locale/index';

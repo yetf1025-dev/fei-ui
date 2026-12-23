@@ -15,6 +15,7 @@ export interface FeiLocaleMessages {
   perPage: (size: number) => string;
   copy: string;
   copied: string;
+  copyFailed: string;
   searchPlaceholder: string;
   weekdays: string[];
   uploadHint: (mb: number) => string;
@@ -37,6 +38,7 @@ export const zhCN: FeiLocaleMessages = {
   perPage: (size) => `${size} 条/页`,
   copy: '复制',
   copied: '已复制',
+  copyFailed: '复制失败，请手动选中复制',
   searchPlaceholder: '搜索...',
   weekdays: ['一', '二', '三', '四', '五', '六', '日'],
   uploadHint: (mb) => `单个文件不超过 ${mb} MB`,
@@ -59,6 +61,7 @@ export const enUS: FeiLocaleMessages = {
   perPage: (size) => `${size} / page`,
   copy: 'Copy',
   copied: 'Copied',
+  copyFailed: 'Copy failed, please copy manually',
   searchPlaceholder: 'Search...',
   weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
   uploadHint: (mb) => `Max file size ${mb} MB`,

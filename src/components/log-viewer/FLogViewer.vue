@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
+import { copyTextToClipboard } from '../../utils/clipboard';
 import FButton from '../button/FButton.vue';
+import { toast } from '../toast/toast';
 import FInput from '../input/FInput.vue';
 
 defineOptions({ name: 'FLogViewer' });
@@ -127,17 +129,15 @@ watch(
 
 async function copyLogs(): Promise<void> {
   const plainText = parsedLines.value.map((l) => l.plain).join('\n');
-  try {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(plainText);
-    }
-    copied.value = true;
-    setTimeout(() => {
-      copied.value = false;
-    }, 1600);
-  } catch {
-    copied.value = false;
+  const ok = await copyTextToClipboard(plainText);
+  copied.value = ok;
+  if (!ok) {
+    toast.error('复制失败，请手动选中复制');
+    return;
   }
+  setTimeout(() => {
+    copied.value = false;
+  }, 1600);
 }
 
 function downloadLogs(): void {
